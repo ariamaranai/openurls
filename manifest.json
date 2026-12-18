@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "openurls",
+  "version": "0",
+  "description": "Opens a list of urls",
+  "icons": {
+    "128": "128.png"
+  },
+  "action": {
+    "default_popup": "popup.htm"
+  }
+}
