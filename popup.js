@@ -1,7 +1,7 @@
 addEventListener("visibilitychange", () =>
   document.visibilityState === "hidden"
-    ? (localStorage.setItem(0, t.value))
-    : t.value = localStorage.getItem(0) ?? ""
+    ? (localStorage.setItem("", t.value))
+    : t.value = localStorage.getItem("") ?? ""
 );
 onkeyup = e => {
   if (!(e.ctrlKey && e.keyCode === 13))
