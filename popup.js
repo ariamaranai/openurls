@@ -1,6 +1,6 @@
 addEventListener("visibilitychange", () =>
   document.visibilityState === "hidden"
-    ? (localStorage.setItem("", t.value))
+    ? localStorage.setItem("", t.value)
     : t.value = localStorage.getItem("") ?? ""
 );
 onkeyup = e => {
