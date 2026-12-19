@@ -11,7 +11,9 @@ onkeyup = e => {
     let index = ts[0].index;
     let i = 0;
     while (i < urls.length)
-      promises.push(tabs.create({ url: urls[i], active: !1, index: ++index })),
+      promises.push(
+        tabs.create({ url: urls[i], active: !1, index: ++index })
+      ),
       ++i;
     return promises.length < 2 ||
       Promise.all(promises).then(tabIds => {

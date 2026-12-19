@@ -6,6 +6,12 @@
   "icons": {
     "128": "128.png"
   },
+  "omnibox": {
+    "keyword": "ou"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
   "action": {
     "default_popup": "popup.htm"
   }
