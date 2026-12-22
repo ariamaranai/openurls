@@ -24,6 +24,18 @@ onkeyup = e => {
         return tabs.group({ tabIds });
       });
   });
-  let urls = t.value.split("\n").filter(v => v && URL.canParse(v));
+  let urls = t.value.split("\n").map(v => {
+    let url = v.trim();
+    let len = url.length;
+    let len_1 = len - 1;
+    let c = url[0];
+    return url.slice(
+      (c === '"' || c === "'" || c === "`") ? 1 : 0,
+      ((c = url[len_1]) === "," && (((url = url[len - 2]) === '"' || url === "'" || url === "`") && --len_1, 1)) ||
+      c === '"' || c === "'" || c === "`"
+        ? len_1
+        : len
+    );
+  }).filter(v => v && URL.canParse(v));
   let promises = [];
 }
