@@ -7,7 +7,7 @@ chrome.omnibox.onInputEntered.addListener(s => {
       let len_1 = url.length - 1;
       let c = url[len_1];
       let c2;
-      (c === "," && (((c2 = url[len - 2]) === '"' || c2 === "'" || c2 === "`") && --len_1, 1)) ||
+      ((c === "," || c === "]") && (((c2 = url[len - 2]) === '"' || c2 === "'" || c2 === "`") && --len_1, 1)) ||
       (c === '"' || c === "'" || c === "`") && (url = url.slice(0, len_1));
       URL.canParse(url) &&
       promises.push(tabs.create({ url, active: !1, index: ++index }));
