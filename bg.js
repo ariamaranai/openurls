@@ -14,10 +14,9 @@ chrome.omnibox.onInputEntered.addListener(s => {
     }
     return promises.length < 2 ||
       Promise.all(promises).then(tabIds => {
-        let i = 0;
-        while (i < tabIds.length)
-          tabIds[i] = tabIds[i].id,
-          ++i;
+        let i = tabIds.length;
+        while (i)
+          tabIds[--i] = tabIds[i].id;
         return tabs.group({ tabIds });
       });
   });
