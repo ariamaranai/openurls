@@ -12,13 +12,12 @@ chrome.omnibox.onInputEntered.addListener(s => {
       URL.canParse(url) &&
       promises.push(tabs.create({ url, active: !1, index: ++index }));
     }
-    return promises.length < 2 ||
-      Promise.all(promises).then(tabIds => {
-        let i = tabIds.length;
-        while (i)
-          tabIds[--i] = tabIds[i].id;
-        return tabs.group({ tabIds });
-      });
+    return promises.length < 2 || Promise.all(promises).then(tabIds => {
+      let i = tabIds.length;
+      while (i)
+        tabIds[--i] = tabIds[i].id;
+      return tabs.group({ tabIds });
+    });
   });
   let promises = [];
   let reg = /https?:\/\/(?:(?!https?:\/\/)\S)+/g;

@@ -8,16 +8,15 @@ onkeyup = e => {
     while (i < urls.length) {
       let url = urls[i];
       url && URL.canParse(url) &&
-      tabs.create({ url, active: !1, index: ++index }),
+      promises.push(tabs.create({ url, active: !1, index: ++index })),
       ++i;
     }
-    return promises.length < 2 ||
-      Promise.all(promises).then(tabIds => {
-        i = tabIds.length;
-        while (i)
-          tabIds[--i] = tabIds[i].id;
-        return tabs.group({ tabIds });
-      });
+    return promises.length < 2 || Promise.all(promises).then(tabIds => {
+      i = tabIds.length;
+      while (i)
+        tabIds[--i] = tabIds[i].id;
+      return tabs.group({ tabIds });
+    });
   });
   let urls = t.value.split("\n");
   let i = urls.length;
